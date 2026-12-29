@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090d18">
+    <title>SHADOWS - Le jeu des secrets</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">SHADOW<span>S</span></div>
+        <div class="top-label">LE JEU DES SECRETS</div>
+    </header>
+
+    <main class="container">
+
+        <!-- ACCUEIL -->
+        <section id="accueil" class="screen active">
+            <div class="hero">
+                <div class="moon">☾</div>
+                <p class="eyebrow">LA NUIT CACHE LA VÉRITÉ</p>
+                <h1>SHADOWS</h1>
+                <p class="subtitle">
+                    Fais confiance à personne.<br>
+                    Même pas à tes amis.
+                </p>
+                <button class="btn primary" onclick="ouvrirConfiguration()">
+                    COMMENCER UNE PARTIE
+                </button>
+                <p class="small-note">4 à 20 joueurs · Un seul téléphone</p>
+            </div>
+        </section>
+
+        <!-- CONFIGURATION -->
+        <section id="configuration" class="screen">
+            <div class="section-heading">
+                <p class="eyebrow">PRÉPARATION</p>
+                <h2>Les joueurs</h2>
+                <p>Choisissez le nombre de participants et leurs noms.</p>
+            </div>
+
+            <label for="nombreJoueurs">Nombre de joueurs</label>
+            <div class="number-control">
+                <button onclick="changerNombre(-1)">−</button>
+                <strong id="nombreAffiche">6</strong>
+                <button onclick="changerNombre(1)">+</button>
+            </div>
+
+            <div id="zoneNoms" class="name-list"></div>
+
+            <div class="rules-card">
+                <h3>Règles activées</h3>
+                <p>• Cupidon agit uniquement la première nuit.</p>
+                <p>• Les rôles échangés prennent effet la nuit suivante.</p>
+                <p>• Le Chasseur tire uniquement lorsqu'il est éliminé.</p>
+                <p>• Le Loup Alpha ne peut pas tuer un autre loup.</p>
+            </div>
+
+            <button class="btn primary" onclick="demarrerDistribution()">
+                DISTRIBUER LES RÔLES
+            </button>
+            <button class="btn secondary" onclick="retourAccueil()">RETOUR</button>
+        </section>
+
+        <!-- DISTRIBUTION -->
+        <section id="distribution" class="screen">
+            <div class="section-heading">
+                <p class="eyebrow">IDENTITÉ SECRÈTE</p>
+                <h2>Transmission du téléphone</h2>
+            </div>
+            <div class="secret-card">
+                <div class="secret-icon">◈</div>
+                <p id="messageDistribution">Passe le téléphone au joueur.</p>
+                <h2 id="nomJoueurActuel">Joueur</h2>
+                <button class="btn primary" onclick="revelerRole()">
+                    C'EST MOI
+                </button>
+            </div>
+        </section>
+
+        <!-- RÔLE RÉVÉLÉ -->
+        <section id="roleRevele" class="screen">
+            <div class="role-card">
+                <p class="eyebrow">TON IDENTITÉ SECRÈTE</p>
+                <div id="iconeRole" class="role-icon">♟</div>
+                <h2 id="nomRole">Villageois</h2>
+                <p id="factionRole" class="faction"></p>
+                <p id="descriptionRole"></p>
+                <div class="power-box">
+                    <strong>TON POUVOIR</strong>
+                    <p id="pouvoirRole"></p>
+                </div>
+                <button class="btn primary" onclick="cacherRole()">
+                    J'AI MÉMORISÉ MON RÔLE
+                </button>
+            </div>
+        </section>
+
+        <!-- FIN DISTRIBUTION -->
+        <section id="finDistribution" class="screen">
+            <div class="hero compact">
+                <div class="moon">☾</div>
+                <h2>Tout le monde connaît son rôle ?</h2>
+                <p>La partie va commencer. Préparez-vous.</p>
+                <button class="btn primary" onclick="commencerPartie()">
+                    QUE LA NUIT COMMENCE
+                </button>
+            </div>
+        </section>
+
+        <!-- JEU -->
+        <section id="jeu" class="screen">
+            <div class="game-status">
+                <div>
+                    <span class="eyebrow">MANCHE</span>
+                    <strong id="numeroManche">1</strong>
+                </div>
+                <div>
+                    <span class="eyebrow">SURVIVANTS</span>
+                    <strong id="compteurVivants">0</strong>
+                </div>
+                <div>
+                    <span class="eyebrow">ÉLIMINÉS</span>
+                    <strong id="compteurMorts">0</strong>
+                </div>
+            </div>
+
+            <div id="phasePanel" class="phase-panel">
+                <p class="eyebrow" id="phaseLabel">LA NUIT</p>
+                <h2 id="titrePhase">La nuit tombe...</h2>
+                <p id="descriptionPhase"></p>
+                <div id="zoneAction"></div>
+            </div>
+
+            <div class="players-panel">
+                <h3>État des joueurs</h3>
+                <div id="listeJoueurs"></div>
+            </div>
+        </section>
+
+        <!-- RÉSULTATS -->
+        <section id="resultats" class="screen">
+            <div class="hero compact">
+                <div class="moon">☠</div>
+                <p class="eyebrow">FIN DE LA PARTIE</p>
+                <h1 id="titreVictoire">VICTOIRE</h1>
+                <p id="descriptionVictoire"></p>
+                <div id="rolesFinaux" class="final-roles"></div>
+                <button class="btn primary" onclick="recommencer()">
+                    NOUVELLE PARTIE
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SHADOWS © 2026 · La vérité appartient aux survivants.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
